@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Commerce Business Manager</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        background: #f4f6f8;
+        color: #222;
+    }
+
+    header {
+        background: #1f2937;
+        color: white;
+        padding: 20px;
+        text-align: center;
+    }
+
+    header h1 {
+        margin-bottom: 5px;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: auto;
+        padding: 20px;
+    }
+
+    .dashboard {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .card {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .card h3 {
+        font-size: 15px;
+        color: #666;
+        margin-bottom: 10px;
+    }
+
+    .card p {
+        font-size: 25px;
+        font-weight: bold;
+    }
+
+    .form-box {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .form-box h2 {
+        margin-bottom: 15px;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 12px;
+    }
+
+    input, select, button {
+        width: 100%;
+        padding: 12px;
+        border-radius: 7px;
+        border: 1px solid #ccc;
+        font-size: 15px;
+    }
+
+    button {
+        border: none;
+        background: #2563eb;
+        color: white;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    button:hover {
+        background: #1d4ed8;
+    }
+
+    .delete-btn {
+        background: #dc2626;
+        padding: 7px 10px;
+    }
+
+    .delete-btn:hover {
+        background: #b91c1c;
+    }
+
+    .search {
+        margin-bottom: 15px;
+    }
+
+    .table-box {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        overflow-x: auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 700px;
+    }
+
+    th, td {
+        padding: 12px;
+        border-bottom: 1px solid #ddd;
+        text-align: left;
+    }
+
+    th {
+        background: #f1f5f9;
+    }
+
+    .profit {
+        color: green;
+        font-weight: bold;
+    }
+
+    .loss {
+        color: red;
+        font-weight: bold;
+    }
+
+    .danger {
+        background: #dc2626;
+        margin-top: 15px;
+    }
+
+    .danger:hover {
+        background: #b91c1c;
+    }
+
+    footer {
+        text-align: center;
+        padding: 25px;
+        color: #777;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📊 E-Commerce Business Manager</h1>
+    <p>Manage your purchases, sales, returns, expenses and profit</p>
+</header>
+
+<div class="container">
+
+    <!-- DASHBOARD -->
+    <div class="dashboard">
+
+        <div class="card">
+            <h3>Total Purchase</h3>
+            <p id="totalPurchase">₹0</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Sales</h3>
+            <p id="totalSales">₹0</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Returns</h3>
+            <p id="totalReturns">₹0</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Expenses</h3>
+            <p id="totalExpenses">₹0</p>
+        </div>
+
+        <div class="card">
+            <h3>Net Sales</h3>
+            <p id="netSales">₹0</p>
+        </div>
+
+        <div class="card">
+            <h3>Profit / Loss</h3>
+            <p id="profitLoss">₹0</p>
+        </div>
+
+    </div>
+
+
+    <!-- ADD TRANSACTION -->
+    <div class="form-box">
+
+        <h2>➕ Add Transaction</h2>
+
+        <form id="transactionForm">
+
+            <div class="form-grid">
+
+                <input
+                    type="date"
+                    id="date"
+                    required
+                >
+
+                <select id="type" required>
+                    <option value="">Select Type</option>
+                    <option value="Purchase">Purchase</option>
+                    <option value="Sale">Sale</option>
+                    <option value="Return">Return</option>
+                    <option value="Expense">Expense</option>
+                </select>
+
+                <input
+                    type="text"
+                    id="product"
+                    placeholder="Product / Description"
+                    required
+                >
+
+                <input
+                    type="number"
+                    id="quantity"
+                    placeholder="Quantity"
+                    min="1"
+                    required
+                >
+
+                <input
+                    type="number"
+                    id="amount"
+                    placeholder="Amount ₹"
+                    min="0"
+                    step="0.01"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="orderId"
+                    placeholder="Order ID (optional)"
+                >
+
+                <button type="submit">
+                    Add Transaction
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- TRANSACTIONS -->
+    <div class="table-box">
+
+        <h2>📋 Transaction History</h2>
+
+        <br>
+
+        <input
+            class="search"
+            type="text"
+            id="search"
+            placeholder="Search product, order ID or transaction type..."
+        >
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Amount</th>
+                    <th>Order ID</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="transactionTable">
+            </tbody>
+
+        </table>
+
+        <button
+            class="danger"
+            onclick="clearAllData()"
+        >
+            🗑️ Delete All Data
+        </button>
+
+    </div>
+
+</div>
+
+<footer>
+    E-Commerce Business Manager © 2026
+</footer>
+
+
+<script>
+
+let transactions =
+    JSON.parse(localStorage.getItem("transactions")) || [];
+
+
+// SET TODAY'S DATE
+document.getElementById("date").value =
+    new Date().toISOString().split("T")[0];
+
+
+// ADD TRANSACTION
+document.getElementById("transactionForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const transaction = {
+
+        id: Date.now(),
+
+        date:
+            document.getElementById("date").value,
+
+        type:
+            document.getElementById("type").value,
+
+        product:
+            document.getElementById("product").value,
+
+        quantity:
+            Number(document.getElementById("quantity").value),
+
+        amount:
+            Number(document.getElementById("amount").value),
+
+        orderId:
+            document.getElementById("orderId").value
+
+    };
+
+    transactions.push(transaction);
+
+    saveData();
+
+    this.reset();
+
+    document.getElementById("date").value =
+        new Date().toISOString().split("T")[0];
+
+});
+
+
+// SAVE DATA
+function saveData() {
+
+    localStorage.setItem(
+        "transactions",
+        JSON.stringify(transactions)
+    );
+
+    updateDashboard();
+    displayTransactions();
+
+}
+
+
+// UPDATE DASHBOARD
+function updateDashboard() {
+
+    let purchase = 0;
+    let sales = 0;
+    let returns = 0;
+    let expenses = 0;
+
+    transactions.forEach(transaction => {
+
+        if (transaction.type === "Purchase") {
+            purchase += transaction.amount;
+        }
+
+        if (transaction.type === "Sale") {
+            sales += transaction.amount;
+        }
+
+        if (transaction.type === "Return") {
+            returns += transaction.amount;
+        }
+
+        if (transaction.type === "Expense") {
+            expenses += transaction.amount;
+        }
+
+    });
+
+    const netSales =
+        sales - returns;
+
+    const profit =
+        netSales - purchase - expenses;
+
+    document.getElementById("totalPurchase")
+        .innerText = formatMoney(purchase);
+
+    document.getElementById("totalSales")
+        .innerText = formatMoney(sales);
+
+    document.getElementById("totalReturns")
+        .innerText = formatMoney(returns);
+
+    document.getElementById("totalExpenses")
+        .innerText = formatMoney(expenses);
+
+    document.getElementById("netSales")
+        .innerText = formatMoney(netSales);
+
+    const profitElement =
+        document.getElementById("profitLoss");
+
+    profitElement.innerText =
+        formatMoney(profit);
+
+    if (profit >= 0) {
+
+        profitElement.className =
+            "profit";
+
+    } else {
+
+        profitElement.className =
+            "loss";
+
+    }
+
+}
+
+
+// DISPLAY TRANSACTIONS
+function displayTransactions() {
+
+    const table =
+        document.getElementById("transactionTable");
+
+    const search =
+        document.getElementById("search")
+        .value
+        .toLowerCase();
+
+    table.innerHTML = "";
+
+    const filtered =
+        transactions.filter(transaction => {
+
+            return (
+
+                transaction.product
+                    .toLowerCase()
+                    .includes(search)
+
+                ||
+
+                transaction.type
+                    .toLowerCase()
+                    .includes(search)
+
+                ||
+
+                transaction.orderId
+                    .toLowerCase()
+                    .includes(search)
+
+            );
+
+        });
+
+
+    filtered.reverse().forEach(transaction => {
+
+        const row =
+            document.createElement("tr");
+
+        row.innerHTML = `
+
+            <td>${transaction.date}</td>
+
+            <td>${transaction.type}</td>
+
+            <td>${transaction.product}</td>
+
+            <td>${transaction.quantity}</td>
+
+            <td>${formatMoney(transaction.amount)}</td>
+
+            <td>${transaction.orderId || "-"}</td>
+
+            <td>
+
+                <button
+                    class="delete-btn"
+                    onclick="deleteTransaction(${transaction.id})"
+                >
+                    Delete
+                </button>
+
+            </td>
+
+        `;
+
+        table.appendChild(row);
+
+    });
+
+}
+
+
+// DELETE TRANSACTION
+function deleteTransaction(id) {
+
+    if (!confirm("Delete this transaction?")) {
+        return;
+    }
+
+    transactions =
+        transactions.filter(
+            transaction => transaction.id !== id
+        );
+
+    saveData();
+
+}
+
+
+// DELETE ALL DATA
+function clearAllData() {
+
+    if (!confirm(
+        "WARNING: This will delete ALL your business data. Continue?"
+    )) {
+        return;
+    }
+
+    transactions = [];
+
+    saveData();
+
+}
+
+
+// SEARCH
+document.getElementById("search")
+.addEventListener(
+    "input",
+    displayTransactions
+);
+
+
+// MONEY FORMAT
+function formatMoney(amount) {
+
+    return new Intl.NumberFormat(
+        "en-IN",
+        {
+            style: "currency",
+            currency: "INR",
+            maximumFractionDigits: 2
+        }
+    ).format(amount);
+
+}
+
+
+// INITIAL LOAD
+updateDashboard();
+displayTransactions();
+
+</script>
+
+</body>
+</html>
